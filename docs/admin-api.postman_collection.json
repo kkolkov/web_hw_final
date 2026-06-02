@@ -1,0 +1,1109 @@
+{
+	"info": {
+		"_postman_id": "c3d4e5f6-g7h8-9012-cdef-345678901234",
+		"name": "LightFactory - Admin Panel API",
+		"description": "API documentation for the Admin Panel Microservice of LightFactory e-commerce platform. This service manages user authentication, authorization, permissions, audit logs, and administrative settings.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"admin\",\n  \"password\": \"password123\",\n  \"remember_me\": false\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/auth/login",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "auth", "login"]
+						},
+						"description": "Authenticate admin user and receive tokens"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"username\": \"admin\",\n  \"password\": \"password123\",\n  \"remember_me\": false\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/auth/login",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "auth", "login"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"success\": true,\n  \"data\": {\n    \"access_token\": \"eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...\",\n    \"refresh_token\": \"eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...\",\n    \"token_type\": \"Bearer\",\n    \"expires_in\": 900,\n    \"user\": {\n      \"id\": 1,\n      \"username\": \"admin\",\n      \"email\": \"admin@lightfactory.ru\",\n      \"first_name\": \"System\",\n      \"last_name\": \"Administrator\",\n      \"role\": {\n        \"id\": 1,\n        \"name\": \"super_admin\",\n        \"display_name\": \"Super Administrator\",\n        \"permissions\": {\"all\": true}\n      },\n      \"last_login\": \"2024-03-15T14:30:00Z\"\n    }\n  }\n}"
+						}
+					]
+				},
+				{
+					"name": "Refresh Token",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"refresh_token\": \"eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/auth/refresh",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "auth", "refresh"]
+						},
+						"description": "Refresh access token using refresh token"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"refresh_token\": \"eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/auth/refresh",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "auth", "refresh"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"success\": true,\n  \"data\": {\n    \"access_token\": \"eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...\",\n    \"token_type\": \"Bearer\",\n    \"expires_in\": 900\n  }\n}"
+						}
+					]
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}",
+								"type": "string"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/auth/logout",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "auth", "logout"]
+						},
+						"description": "Logout and invalidate current session"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{accessToken}}",
+										"type": "string"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/auth/logout",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "auth", "logout"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"success\": true,\n  \"message\": \"Logged out successfully\"\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Users Management",
+			"item": [
+				{
+					"name": "Get All Admin Users",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}",
+								"type": "string"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/admin/users?page=1&limit=20&role_id=2&is_active=true",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "admin", "users"],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								},
+								{
+									"key": "role_id",
+									"value": "2"
+								},
+								{
+									"key": "is_active",
+									"value": "true"
+								}
+							]
+						},
+						"description": "Get all admin users with filtering (Admin only)"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{accessToken}}",
+										"type": "string"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/admin/users?page=1&limit=20&role_id=2&is_active=true",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "admin", "users"],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "20"
+										},
+										{
+											"key": "role_id",
+											"value": "2"
+										},
+										{
+											"key": "is_active",
+											"value": "true"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": 2,\n      \"username\": \"manager1\",\n      \"email\": \"manager@lightfactory.ru\",\n      \"first_name\": \"John\",\n      \"last_name\": \"Manager\",\n      \"phone\": \"+7 (916) 987-65-43\",\n      \"avatar_url\": \"https://example.com/avatars/manager1.jpg\",\n      \"role\": {\n        \"id\": 2,\n        \"name\": \"admin\",\n        \"display_name\": \"Administrator\"\n      },\n      \"is_active\": true,\n      \"is_super_admin\": false,\n      \"last_login\": \"2024-03-15T16:45:00Z\",\n      \"login_attempts\": 0,\n      \"created_at\": \"2024-01-10T09:00:00Z\",\n      \"updated_at\": \"2024-03-15T16:45:00Z\"\n    }\n  ],\n  \"pagination\": {\n    \"total\": 5,\n    \"page\": 1,\n    \"limit\": 20,\n    \"pages\": 1\n  }\n}"
+						}
+					]
+				},
+				{
+					"name": "Create Admin User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}",
+								"type": "string"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"operator1\",\n  \"email\": \"operator@lightfactory.ru\",\n  \"password\": \"SecurePass123!\",\n  \"first_name\": \"Jane\",\n  \"last_name\": \"Operator\",\n  \"phone\": \"+7 (916) 555-44-33\",\n  \"role_id\": 4,\n  \"is_active\": true\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/admin/users",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "admin", "users"]
+						},
+						"description": "Create a new admin user (Super Admin only)"
+					},
+					"response": [
+						{
+							"name": "Created",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{accessToken}}",
+										"type": "string"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"username\": \"operator1\",\n  \"email\": \"operator@lightfactory.ru\",\n  \"password\": \"SecurePass123!\",\n  \"first_name\": \"Jane\",\n  \"last_name\": \"Operator\",\n  \"phone\": \"+7 (916) 555-44-33\",\n  \"role_id\": 4,\n  \"is_active\": true\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/admin/users",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "admin", "users"]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": 6,\n    \"username\": \"operator1\",\n    \"email\": \"operator@lightfactory.ru\",\n    \"first_name\": \"Jane\",\n    \"last_name\": \"Operator\",\n    \"phone\": \"+7 (916) 555-44-33\",\n    \"avatar_url\": null,\n    \"role\": {\n      \"id\": 4,\n      \"name\": \"operator\",\n      \"display_name\": \"Operator\"\n    },\n    \"is_active\": true,\n    \"is_super_admin\": false,\n    \"last_login\": null,\n    \"login_attempts\": 0,\n    \"password_changed_at\": \"2024-03-15T18:00:00Z\",\n    \"created_at\": \"2024-03-15T18:00:00Z\",\n    \"updated_at\": \"2024-03-15T18:00:00Z\"\n  }\n}"
+						}
+					]
+				},
+				{
+					"name": "Update Admin User",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}",
+								"type": "string"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"first_name\": \"Jane Updated\",\n  \"last_name\": \"Operator\",\n  \"phone\": \"+7 (916) 555-44-44\",\n  \"role_id\": 3,\n  \"is_active\": true\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/admin/users/{{userId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "admin", "users", "{{userId}}"]
+						},
+						"description": "Update admin user details (Admin only)"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{accessToken}}",
+										"type": "string"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"first_name\": \"Jane Updated\",\n  \"last_name\": \"Operator\",\n  \"phone\": \"+7 (916) 555-44-44\",\n  \"role_id\": 3,\n  \"is_active\": true\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/admin/users/6",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "admin", "users", "6"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": 6,\n    \"username\": \"operator1\",\n    \"email\": \"operator@lightfactory.ru\",\n    \"first_name\": \"Jane Updated\",\n    \"last_name\": \"Operator\",\n    \"phone\": \"+7 (916) 555-44-44\",\n    \"avatar_url\": null,\n    \"role\": {\n      \"id\": 3,\n      \"name\": \"manager\",\n      \"display_name\": \"Manager\"\n    },\n    \"is_active\": true,\n    \"is_super_admin\": false,\n    \"last_login\": null,\n    \"login_attempts\": 0,\n    \"password_changed_at\": \"2024-03-15T18:00:00Z\",\n    \"created_at\": \"2024-03-15T18:00:00Z\",\n    \"updated_at\": \"2024-03-15T18:30:00Z\"\n  }\n}"
+						}
+					]
+				},
+				{
+					"name": "Delete Admin User",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}",
+								"type": "string"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/admin/users/{{userId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "admin", "users", "{{userId}}"]
+						},
+						"description": "Delete admin user (Super Admin only)"
+					},
+					"response": [
+						{
+							"name": "No Content",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{accessToken}}",
+										"type": "string"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/admin/users/6",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "admin", "users", "6"]
+								}
+							},
+							"status": "No Content",
+							"code": 204,
+							"_postman_previewlanguage": "text",
+							"header": [],
+							"cookie": [],
+							"body": ""
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Roles Management",
+			"item": [
+				{
+					"name": "Get All Roles",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}",
+								"type": "string"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/admin/roles",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "admin", "roles"]
+						},
+						"description": "Get all admin roles (Admin only)"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{accessToken}}",
+										"type": "string"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/admin/roles",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "admin", "roles"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": 1,\n      \"name\": \"super_admin\",\n      \"display_name\": \"Super Administrator\",\n      \"description\": \"Full system access with all privileges\",\n      \"level\": 100,\n      \"permissions\": {\"all\": true},\n      \"is_system\": true,\n      \"user_count\": 1,\n      \"created_at\": \"2024-01-01T00:00:00Z\"\n    },\n    {\n      \"id\": 2,\n      \"name\": \"admin\",\n      \"display_name\": \"Administrator\",\n      \"description\": \"Full administrative access except user management\",\n      \"level\": 80,\n      \"permissions\": {\n        \"products\": {\"all\": true},\n        \"orders\": {\"all\": true},\n        \"users\": {\"read\": true, \"update\": true}\n      },\n      \"is_system\": false,\n      \"user_count\": 2,\n      \"created_at\": \"2024-01-01T00:00:00Z\"\n    }\n  ]\n}"
+						}
+					]
+				},
+				{
+					"name": "Create Role",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}",
+								"type": "string"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"content_manager\",\n  \"display_name\": \"Content Manager\",\n  \"description\": \"Can manage products and categories only\",\n  \"level\": 50,\n  \"permissions\": {\n    \"products\": {\"read\": true, \"create\": true, \"update\": true, \"delete\": false},\n    \"categories\": {\"read\": true, \"create\": true, \"update\": true, \"delete\": false},\n    \"orders\": {\"read\": true}\n  }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/admin/roles",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "admin", "roles"]
+						},
+						"description": "Create a new admin role (Super Admin only)"
+					},
+					"response": [
+						{
+							"name": "Created",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{accessToken}}",
+										"type": "string"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"content_manager\",\n  \"display_name\": \"Content Manager\",\n  \"description\": \"Can manage products and categories only\",\n  \"level\": 50,\n  \"permissions\": {\n    \"products\": {\"read\": true, \"create\": true, \"update\": true, \"delete\": false},\n    \"categories\": {\"read\": true, \"create\": true, \"update\": true, \"delete\": false},\n    \"orders\": {\"read\": true}\n  }\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/admin/roles",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "admin", "roles"]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": 5,\n    \"name\": \"content_manager\",\n    \"display_name\": \"Content Manager\",\n    \"description\": \"Can manage products and categories only\",\n    \"level\": 50,\n    \"permissions\": {\n      \"products\": {\"read\": true, \"create\": true, \"update\": true, \"delete\": false},\n      \"categories\": {\"read\": true, \"create\": true, \"update\": true, \"delete\": false},\n      \"orders\": {\"read\": true}\n    },\n    \"is_system\": false,\n    \"user_count\": 0,\n    \"created_at\": \"2024-03-15T19:00:00Z\"\n  }\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "System Settings",
+			"item": [
+				{
+					"name": "Get All Settings",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}",
+								"type": "string"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/admin/settings?category=general",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "admin", "settings"],
+							"query": [
+								{
+									"key": "category",
+									"value": "general"
+								}
+							]
+						},
+						"description": "Get system settings (Admin only)"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{accessToken}}",
+										"type": "string"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/admin/settings?category=general",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "admin", "settings"],
+									"query": [
+										{
+											"key": "category",
+											"value": "general"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": 1,\n      \"key_name\": \"site_name\",\n      \"value\": \"LightFactory\",\n      \"data_type\": \"string\",\n      \"description\": \"Site name displayed in admin panel\",\n      \"category\": \"general\",\n      \"is_public\": false,\n      \"is_editable\": true,\n      \"validation_rules\": {\"required\": true, \"min_length\": 3, \"max_length\": 100},\n      \"updated_at\": \"2024-03-10T10:00:00Z\"\n    },\n    {\n      \"id\": 2,\n      \"key_name\": \"admin_email\",\n      \"value\": \"admin@lightfactory.ru\",\n      \"data_type\": \"string\",\n      \"description\": \"Admin contact email\",\n      \"category\": \"general\",\n      \"is_public\": false,\n      \"is_editable\": true,\n      \"validation_rules\": {\"required\": true, \"format\": \"email\"},\n      \"updated_at\": \"2024-03-10T10:00:00Z\"\n    }\n  ]\n}"
+						}
+					]
+				},
+				{
+					"name": "Update Setting",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}",
+								"type": "string"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"value\": \"LightFactory Updated\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/admin/settings/{{settingKey}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "admin", "settings", "{{settingKey}}"]
+						},
+						"description": "Update system setting (Admin only)"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{accessToken}}",
+										"type": "string"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"value\": \"LightFactory Updated\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/admin/settings/site_name",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "admin", "settings", "site_name"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": 1,\n    \"key_name\": \"site_name\",\n    \"value\": \"LightFactory Updated\",\n    \"data_type\": \"string\",\n    \"description\": \"Site name displayed in admin panel\",\n    \"category\": \"general\",\n    \"is_public\": false,\n    \"is_editable\": true,\n    \"validation_rules\": {\"required\": true, \"min_length\": 3, \"max_length\": 100},\n    \"updated_at\": \"2024-03-15T19:30:00Z\"\n  }\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Audit Logs",
+			"item": [
+				{
+					"name": "Get Audit Logs",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}",
+								"type": "string"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/admin/audit-logs?page=1&limit=50&action=update&resource_type=product&user_id=2&date_from=2024-03-01&date_to=2024-03-31",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "admin", "audit-logs"],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "50"
+								},
+								{
+									"key": "action",
+									"value": "update"
+								},
+								{
+									"key": "resource_type",
+									"value": "product"
+								},
+								{
+									"key": "user_id",
+									"value": "2"
+								},
+								{
+									"key": "date_from",
+									"value": "2024-03-01"
+								},
+								{
+									"key": "date_to",
+									"value": "2024-03-31"
+								}
+							]
+						},
+						"description": "Get audit logs with filtering (Admin only)"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{accessToken}}",
+										"type": "string"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/admin/audit-logs?page=1&limit=50&action=update&resource_type=product&user_id=2&date_from=2024-03-01&date_to=2024-03-31",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "admin", "audit-logs"],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "50"
+										},
+										{
+											"key": "action",
+											"value": "update"
+										},
+										{
+											"key": "resource_type",
+											"value": "product"
+										},
+										{
+											"key": "user_id",
+											"value": "2"
+										},
+										{
+											"key": "date_from",
+											"value": "2024-03-01"
+										},
+										{
+											"key": "date_to",
+											"value": "2024-03-31"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": 1234,\n      \"user_id\": 2,\n      \"user_name\": \"John Manager\",\n      \"action\": \"update\",\n      \"resource_type\": \"product\",\n      \"resource_id\": \"21\",\n      \"old_values\": {\n        \"name\": \"LED Lamp Standard Plus\",\n        \"price\": 550.00\n      },\n      \"new_values\": {\n        \"name\": \"LED Lamp Standard Plus Updated\",\n        \"price\": 520.00\n      },\n      \"ip_address\": \"192.168.1.100\",\n      \"user_agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36\",\n      \"created_at\": \"2024-03-15T15:00:00Z\"\n    }\n  ],\n  \"pagination\": {\n    \"total\": 156,\n    \"page\": 1,\n    \"limit\": 50,\n    \"pages\": 4\n  }\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Notifications",
+			"item": [
+				{
+					"name": "Get User Notifications",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}",
+								"type": "string"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/admin/notifications?page=1&limit=20&is_read=false&priority=high",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "admin", "notifications"],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								},
+								{
+									"key": "is_read",
+									"value": "false"
+								},
+								{
+									"key": "priority",
+									"value": "high"
+								}
+							]
+						},
+						"description": "Get notifications for authenticated user"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{accessToken}}",
+										"type": "string"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/admin/notifications?page=1&limit=20&is_read=false&priority=high",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "admin", "notifications"],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "20"
+										},
+										{
+											"key": "is_read",
+											"value": "false"
+										},
+										{
+											"key": "priority",
+											"value": "high"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": 1,\n      \"type\": \"order\",\n      \"title\": \"New Order Received\",\n      \"message\": \"Order ORD-001 has been received and requires processing\",\n      \"data\": {\"order_id\": 1, \"order_number\": \"ORD-001\"},\n      \"is_read\": false,\n      \"priority\": \"high\",\n      \"action_url\": \"/admin/orders/1\",\n      \"created_at\": \"2024-03-15T14:35:00Z\"\n    },\n    {\n      \"id\": 2,\n      \"type\": \"system\",\n      \"title\": \"Low Stock Alert\",\n      \"message\": \"Product LED Filament Lamp is running low on stock\",\n      \"data\": {\"product_id\": 3, \"current_stock\": 2},\n      \"is_read\": false,\n      \"priority\": \"medium\",\n      \"action_url\": \"/admin/products/3\",\n      \"created_at\": \"2024-03-15T13:20:00Z\"\n    }\n  ],\n  \"pagination\": {\n    \"total\": 5,\n    \"page\": 1,\n    \"limit\": 20,\n    \"pages\": 1\n  },\n  \"unread_count\": 3\n}"
+						}
+					]
+				},
+				{
+					"name": "Mark Notification as Read",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}",
+								"type": "string"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/admin/notifications/{{notificationId}}/read",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "admin", "notifications", "{{notificationId}}", "read"]
+						},
+						"description": "Mark notification as read"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{accessToken}}",
+										"type": "string"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/admin/notifications/1/read",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "admin", "notifications", "1", "read"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": 1,\n    \"is_read\": true,\n    \"read_at\": \"2024-03-15T20:00:00Z\"\n  }\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Dashboard Analytics",
+			"item": [
+				{
+					"name": "Get Dashboard Stats",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}",
+								"type": "string"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/admin/dashboard/stats?period=week",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "admin", "dashboard", "stats"],
+							"query": [
+								{
+									"key": "period",
+									"value": "week"
+								}
+							]
+						},
+						"description": "Get dashboard statistics and analytics"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{accessToken}}",
+										"type": "string"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/api/v1/admin/dashboard/stats?period=week",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "v1", "admin", "dashboard", "stats"],
+									"query": [
+										{
+											"key": "period",
+											"value": "week"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"success\": true,\n  \"data\": {\n    \"period\": \"week\",\n    \"overview\": {\n      \"total_orders\": 156,\n      \"total_revenue\": 245670.50,\n      \"total_customers\": 89,\n      \"total_products\": 20,\n      \"active_users\": 5\n    },\n    \"orders_stats\": {\n      \"pending\": 23,\n      \"processing\": 45,\n      \"shipped\": 67,\n      \"delivered\": 78,\n      \"cancelled\": 8\n    },\n    \"revenue_stats\": {\n      \"today\": 12450.00,\n      \"yesterday\": 8900.00,\n      \"this_week\": 245670.50,\n      \"last_week\": 198450.00,\n      \"growth_rate\": 23.8\n    },\n    \"top_products\": [\n      {\n        \"product_id\": 1,\n        \"product_name\": \"LED Lamp Premium\",\n        \"quantity_sold\": 45,\n        \"revenue\": 56250.00\n      },\n      {\n        \"product_id\": 4,\n        \"product_name\": \"Smart LED Lamp\",\n        \"quantity_sold\": 23,\n        \"revenue\": 56350.00\n      }\n    ],\n    \"recent_activities\": [\n      {\n        \"type\": \"order\",\n        \"description\": \"New order ORD-001 received\",\n        \"timestamp\": \"2024-03-15T14:35:00Z\"\n      },\n      {\n        \"type\": \"user\",\n        \"description\": \"Admin user John logged in\",\n        \"timestamp\": \"2024-03-15T14:30:00Z\"\n      }\n    ],\n    \"system_health\": {\n      \"database_status\": \"healthy\",\n      \"api_response_time\": 120,\n      \"error_rate\": 0.02,\n      \"active_sessions\": 12\n    }\n  }\n}"
+						}
+					]
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://api.lightfactory.com",
+			"type": "string"
+		},
+		{
+			"key": "accessToken",
+			"value": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...",
+			"type": "string"
+		},
+		{
+			"key": "userId",
+			"value": "2",
+			"type": "string"
+		},
+		{
+			"key": "settingKey",
+			"value": "site_name",
+			"type": "string"
+		},
+		{
+			"key": "notificationId",
+			"value": "1",
+			"type": "string"
+		}
+	]
+}

@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ - Управление товарами</title>
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        /* Admin Panel Styles */
+        .admin-panel {
+            display: flex;
+            min-height: 100vh;
+            background: #f5f5f5;
+        }
+
+        .admin-sidebar {
+            width: 250px;
+            background: #2c3e50;
+            color: white;
+            padding: 20px 0;
+        }
+
+        .admin-logo {
+            padding: 0 20px 30px;
+            border-bottom: 1px solid #34495e;
+            margin-bottom: 20px;
+        }
+
+        .admin-logo h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .admin-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .admin-nav li {
+            margin-bottom: 5px;
+        }
+
+        .admin-nav a {
+            display: block;
+            padding: 12px 20px;
+            color: #ecf0f1;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .admin-nav a:hover,
+        .admin-nav a.active {
+            background: #34495e;
+        }
+
+        .admin-main {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .admin-header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .admin-content {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .products-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .search-filters {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 250px;
+        }
+
+        .filter-select {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .products-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .products-table th,
+        .products-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .products-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .products-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .product-image-cell {
+            width: 60px;
+        }
+
+        .product-image-cell img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-inactive {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-out-of-stock {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-action {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .btn-edit {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: #0056b3;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #c82333;
+        }
+
+        .btn-view {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-view:hover {
+            background: #545b62;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 30px;
+        }
+
+        .pagination-btn {
+            padding: 8px 12px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .pagination-btn:hover:not(:disabled) {
+            background: #007bff;
+            border-color: #007bff;
+            color: white;
+        }
+
+        .pagination-btn.active {
+            background: #007bff;
+            border-color: #007bff;
+            color: white;
+        }
+
+        .pagination-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .admin-panel {
+                flex-direction: column;
+            }
+
+            .admin-sidebar {
+                width: 100%;
+            }
+
+            .admin-main {
+                padding: 20px;
+            }
+
+            .products-toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-filters {
+                flex-direction: column;
+            }
+
+            .search-input {
+                width: 100%;
+            }
+
+            .products-table {
+                font-size: 14px;
+            }
+
+            .products-table th,
+            .products-table td {
+                padding: 8px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-panel">
+        <aside class="admin-sidebar">
+            <div class="admin-logo">
+                <h2>LightFactory Админ</h2>
+            </div>
+            <nav>
+                <ul class="admin-nav">
+                    <li><a href="#" class="active">Товары</a></li>
+                    <li><a href="orders.html">Заказы</a></li>
+                    <li><a href="#">Категории</a></li>
+                    <li><a href="#">Пользователи</a></li>
+                    <li><a href="#">Аналитика</a></li>
+                    <li><a href="#">Настройки</a></li>
+                    <li><a href="#">Выход</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1>Управление товарами</h1>
+                <div class="admin-actions">
+                    <button class="btn btn-primary" onclick="openAddProductModal()">Добавить новый товар</button>
+                    <button class="btn btn-secondary">Применить</button>
+                </div>
+            </div>
+
+            <div class="admin-content">
+                <div class="products-toolbar">
+                    <div class="search-filters">
+                        <input type="text" class="search-input" placeholder="Поиск товаров...">
+                        <select class="filter-select">
+                            <option>Все категории</option>
+                            <option>LED лампы</option>
+                            <option>Галогенные лампы</option>
+                            <option>Энергосберегающие</option>
+                            <option>Умные лампы</option>
+                        </select>
+                        <select class="filter-select">
+                            <option>Все статусы</option>
+                            <option>Активен</option>
+                            <option>Неактивен</option>
+                            <option>Нет в наличии</option>
+                        </select>
+                    </div>
+                    <div class="admin-actions">
+                        <button class="btn btn-outline">Сбросить фильтры</button>
+                    </div>
+                </div>
+
+                <table class="products-table">
+                    <thead>
+                        <tr>
+                            <th>Изображение</th>
+                            <th>Артикул</th>
+                            <th>Продажи</th>
+                            <th>Категория</th>
+                            <th>Цена</th>
+                            <th>Остаток</th>
+                            <th>Статус</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="product-image-cell">
+                                <img src="https://images.unsplash.com/photo-1534349762230-e0cadf78f5da?w=50&h=50&fit=crop" alt="LED лампа Премиум">
+                            </td>
+                            <td>LED-PREM-12W-E27</td>
+                            <td>LED Lamp Premium</td>
+                            <td>LED лампы</td>
+                            <td>1 250 ₽</td>
+                            <td>45</td>
+                            <td><span class="status-badge status-active">Активен</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-action btn-view">Просмотр</button>
+                                    <button class="btn-action btn-edit">Изменить</button>
+                                    <button class="btn-action btn-delete">Удалить</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="product-image-cell">
+                                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=50&h=50&fit=crop" alt="LED лампа Стандарт">
+                            </td>
+                            <td>LED-STD-8W-E27</td>
+                            <td>LED Lamp Standard</td>
+                            <td>LED лампы</td>
+                            <td>450 ₽</td>
+                            <td>120</td>
+                            <td><span class="status-badge status-active">Активен</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-action btn-view">Просмотр</button>
+                                    <button class="btn-action btn-edit">Изменить</button>
+                                    <button class="btn-action btn-delete">Удалить</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="product-image-cell">
+                                <img src="https://images.unsplash.com/photo-1493612276216-ee3925520721?w=50&h=50&fit=crop" alt="LED лампа накаливания">
+                            </td>
+                            <td>LED-FIL-6W-E27</td>
+                            <td>LED Filament Lamp</td>
+                            <td>LED лампы</td>
+                            <td>950 ₽</td>
+                            <td>0</td>
+                            <td><span class="status-badge status-out-of-stock">Нет в наличии</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-action btn-view">Просмотр</button>
+                                    <button class="btn-action btn-edit">Изменить</button>
+                                    <button class="btn-action btn-delete">Удалить</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="product-image-cell">
+                                <img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=50&h=50&fit=crop" alt="Галогенная лампа 50W">
+                            </td>
+                            <td>HAL-50W-GU10</td>
+                            <td>Halogen Lamp 50W</td>
+                            <td>Галогенные лампы</td>
+                            <td>850 ₽</td>
+                            <td>30</td>
+                            <td><span class="status-badge status-active">Активен</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-action btn-view">Просмотр</button>
+                                    <button class="btn-action btn-edit">Изменить</button>
+                                    <button class="btn-action btn-delete">Удалить</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="product-image-cell">
+                                <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=50&h=50&fit=crop" alt="Умная LED лампа">
+                            </td>
+                            <td>LED-SMART-9W-E27</td>
+                            <td>Smart LED Lamp</td>
+                            <td>Умные лампы</td>
+                            <td>2 450 ₽</td>
+                            <td>15</td>
+                            <td><span class="status-badge status-active">Активен</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-action btn-view">Просмотр</button>
+                                    <button class="btn-action btn-edit">Изменить</button>
+                                    <button class="btn-action btn-delete">Удалить</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="product-image-cell">
+                                <img src="https://images.unsplash.com/photo-1543198126-a8ad8e47fb22?w=50&h=50&fit=crop" alt="Энергосберегающая лампа">
+                            </td>
+                            <td>CFL-15W-E14</td>
+                            <td>Energy Saving Lamp</td>
+                            <td>Энергосберегающие</td>
+                            <td>650 ₽</td>
+                            <td>25</td>
+                            <td><span class="status-badge status-inactive">Неактивен</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-action btn-view">Просмотр</button>
+                                    <button class="btn-action btn-edit">Изменить</button>
+                                    <button class="btn-action btn-delete">Удалить</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="product-image-cell">
+                                <img src="https://images.unsplash.com/photo-1513506003011-3b03c80175e8?w=50&h=50&fit=crop" alt="LED линейная лампа">
+                            </td>
+                            <td>LED-TUBE-20W-T8</td>
+                            <td>LED Tube Light</td>
+                            <td>LED лампы</td>
+                            <td>750 ₽</td>
+                            <td>40</td>
+                            <td><span class="status-badge status-active">Активен</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-action btn-view">Просмотр</button>
+                                    <button class="btn-action btn-edit">Изменить</button>
+                                    <button class="btn-action btn-delete">Удалить</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="product-image-cell">
+                                <img src="https://images.unsplash.com/photo-1524484485831-a92ffc0de03f?w=50&h=50&fit=crop" alt="Галогенная лампа 35W">
+                            </td>
+                            <td>HAL-35W-MR16</td>
+                            <td>Halogen Lamp 35W</td>
+                            <td>Галогенные лампы</td>
+                            <td>650 ₽</td>
+                            <td>55</td>
+                            <td><span class="status-badge status-active">Активен</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-action btn-view">Просмотр</button>
+                                    <button class="btn-action btn-edit">Изменить</button>
+                                    <button class="btn-action btn-delete">Удалить</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="pagination">
+                    <button class="pagination-btn" disabled>Назад</button>
+                    <button class="pagination-btn active">1</button>
+                    <button class="pagination-btn">2</button>
+                    <button class="pagination-btn">3</button>
+                    <button class="pagination-btn">Вперед</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Добавить новый товар</h3>
+                <button class="modal-close" onclick="closeProductModal()">&times;</button>
+            </div>
+            <form id="productForm">
+                <div class="form-group">
+                    <label for="productSku">Артикул *</label>
+                    <input type="text" id="productSku" name="sku" required>
+                </div>
+                <div class="form-group">
+                    <label for="productName">Product Name *</label>
+                    <input type="text" id="productName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="productCategory">Category *</label>
+                    <select id="productCategory" name="category" required>
+                        <option value="">Select Category</option>
+                        <option value="led">LED Lamps</option>
+                        <option value="halogen">Halogen Lamps</option>
+                        <option value="energy">Energy Saving</option>
+                        <option value="smart">Smart Lamps</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="productPrice">Price (RUB) *</label>
+                    <input type="number" id="productPrice" name="price" required min="0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label for="productStock">Stock Quantity *</label>
+                    <input type="number" id="productStock" name="stock" required min="0">
+                </div>
+                <div class="form-group">
+                    <label for="productStatus">Status *</label>
+                    <select id="productStatus" name="status" required>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                        <option value="out-of-stock">Out of Stock</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="productDescription">Description</label>
+                    <textarea id="productDescription" name="description"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="productImage">Image URL</label>
+                    <input type="url" id="productImage" name="imageUrl">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeProductModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openAddProductModal() {
+            document.getElementById('modalTitle').textContent = 'Add New Product';
+            document.getElementById('productForm').reset();
+            document.getElementById('productModal').style.display = 'block';
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('productModal');
+            if (event.target == modal) {
+                closeProductModal();
+            }
+        }
+
+        // Form submission
+        document.getElementById('productForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Product saved successfully!');
+            closeProductModal();
+        });
+    </script>
+</body>
+</html>

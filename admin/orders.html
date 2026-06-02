@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Management - Admin Panel</title>
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        /* Admin Panel Styles */
+        .admin-panel {
+            display: flex;
+            min-height: 100vh;
+            background: #f5f5f5;
+        }
+
+        .admin-sidebar {
+            width: 250px;
+            background: #2c3e50;
+            color: white;
+            padding: 20px 0;
+        }
+
+        .admin-logo {
+            padding: 0 20px 30px;
+            border-bottom: 1px solid #34495e;
+            margin-bottom: 20px;
+        }
+
+        .admin-logo h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .admin-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .admin-nav li {
+            margin-bottom: 5px;
+        }
+
+        .admin-nav a {
+            display: block;
+            padding: 12px 20px;
+            color: #ecf0f1;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .admin-nav a:hover,
+        .admin-nav a.active {
+            background: #34495e;
+        }
+
+        .admin-main {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .admin-header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .admin-content {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .orders-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .search-filters {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 250px;
+        }
+
+        .filter-select {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .orders-table th,
+        .orders-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .orders-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .orders-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .order-id {
+            font-weight: 600;
+            color: #007bff;
+        }
+
+        .customer-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .customer-name {
+            font-weight: 500;
+        }
+
+        .customer-email {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .order-items {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .order-total {
+            font-weight: 600;
+            color: #28a745;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-processing {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .status-shipped {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-delivered {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-action {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .btn-view {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-view:hover {
+            background: #0056b3;
+        }
+
+        .btn-process {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-process:hover {
+            background: #1e7e34;
+        }
+
+        .btn-cancel {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-cancel:hover {
+            background: #c82333;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 30px;
+        }
+
+        .pagination-btn {
+            padding: 8px 12px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .pagination-btn:hover:not(:disabled) {
+            background: #007bff;
+            border-color: #007bff;
+            color: white;
+        }
+
+        .pagination-btn.active {
+            background: #007bff;
+            border-color: #007bff;
+            color: white;
+        }
+
+        .pagination-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .order-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .order-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .order-section h4 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .detail-label {
+            font-weight: 500;
+            color: #666;
+        }
+
+        .detail-value {
+            color: #333;
+        }
+
+        .order-items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .order-items-table th,
+        .order-items-table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .order-items-table th {
+            background: #e9ecef;
+            font-weight: 600;
+        }
+
+        .item-image {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .form-group textarea {
+            height: 80px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #007bff;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .admin-panel {
+                flex-direction: column;
+            }
+
+            .admin-sidebar {
+                width: 100%;
+            }
+
+            .admin-main {
+                padding: 20px;
+            }
+
+            .orders-toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-filters {
+                flex-direction: column;
+            }
+
+            .search-input {
+                width: 100%;
+            }
+
+            .orders-table {
+                font-size: 14px;
+            }
+
+            .orders-table th,
+            .orders-table td {
+                padding: 8px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .order-details {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-panel">
+        <aside class="admin-sidebar">
+            <div class="admin-logo">
+                <h2>LightFactory Админ</h2>
+            </div>
+            <nav>
+                <ul class="admin-nav">
+                    <li><a href="products.html">Товары</a></li>
+                    <li><a href="#" class="active">Orders</a></li>
+                    <li><a href="#">Категории</a></li>
+                    <li><a href="#">Пользователи</a></li>
+                    <li><a href="#">Аналитика</a></li>
+                    <li><a href="#">Настройки</a></li>
+                    <li><a href="#">Выход</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1>Управление заказами</h1>
+                <div class="admin-actions">
+                    <button class="btn btn-secondary">Export CSV</button>
+                    <button class="btn btn-primary">Refresh</button>
+                </div>
+            </div>
+
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-number">156</div>
+                    <div class="stat-label">Total Orders</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">23</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">45</div>
+                    <div class="stat-label">Processing</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">78</div>
+                    <div class="stat-label">Delivered</div>
+                </div>
+            </div>
+
+            <div class="admin-content">
+                <div class="orders-toolbar">
+                    <div class="search-filters">
+                        <input type="text" class="search-input" placeholder="Поиск заказов...">
+                        <select class="filter-select">
+                            <option value="">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="processing">Processing</option>
+                            <option value="shipped">Shipped</option>
+                            <option value="delivered">Delivered</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                        <select class="filter-select">
+                            <option value="">All Dates</option>
+                            <option value="today">Today</option>
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                            <option value="year">This Year</option>
+                        </select>
+                    </div>
+                    <div class="admin-actions">
+                        <button class="btn btn-outline">Сбросить фильтры</button>
+                    </div>
+                </div>
+
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th>№ заказа</th>
+                            <th>Клиент</th>
+                            <th>Дата</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Статус</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="order-id">#ORD-001</span></td>
+                            <td>
+                                <div class="customer-info">
+                                    <span class="customer-name">Alexander Petrov</span>
+                                    <span class="customer-email">alex.petrov@email.com</span>
+                                </div>
+                            </td>
+                            <td>2024-03-15</td>
+                            <td><span class="order-items">3 items</span></td>
+                            <td><span class="order-total">6,200 RUB</span></td>
+                            <td><span class="status-badge status-processing">Processing</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-action btn-view" onclick="viewOrder('ORD-001')">View</button>
+                                    <button class="btn-action btn-process">Process</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="order-id">#ORD-002</span></td>
+                            <td>
+                                <div class="customer-info">
+                                    <span class="customer-name">Maria Ivanova</span>
+                                    <span class="customer-email">maria.ivanova@email.com</span>
+                                </div>
+                            </td>
+                            <td>2024-03-14</td>
+                            <td><span class="order-items">2 items</span></td>
+                            <td><span class="order-total">2,200 RUB</span></td>
+                            <td><span class="status-badge status-shipped">Shipped</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-action btn-view" onclick="viewOrder('ORD-002')">View</button>
+                                    <button class="btn-action btn-process">Track</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="order-id">#ORD-003</span></td>
+                            <td>
+                                <div class="customer-info">
+                                    <span class="customer-name">Dmitry Sidorov</span>
+                                    <span class="customer-email">d.sidorov@email.com</span>
+                                </div>
+                            </td>
+                            <td>2024-03-14</td>
+                            <td><span class="order-items">1 item</span></td>
+                            <td><span class="order-total">1,250 RUB</span></td>
+                            <td><span class="status-badge status-pending">Pending</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-action btn-view" onclick="viewOrder('ORD-003')">View</button>
+                                    <button class="btn-action btn-process">Process</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="order-id">#ORD-004</span></td>
+                            <td>
+                                <div class="customer-info">
+                                    <span class="customer-name">Elena Smirnova</span>
+                                    <span class="customer-email">elena.smirnova@email.com</span>
+                                </div>
+                            </td>
+                            <td>2024-03-13</td>
+                            <td><span class="order-items">4 items</span></td>
+                            <td><span class="order-total">4,850 RUB</span></td>
+                            <td><span class="status-badge status-delivered">Delivered</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-action btn-view" onclick="viewOrder('ORD-004')">View</button>
+                                    <button class="btn-action btn-process">Invoice</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="order-id">#ORD-005</span></td>
+                            <td>
+                                <div class="customer-info">
+                                    <span class="customer-name">Ivan Kozlov</span>
+                                    <span class="customer-email">ivan.kozlov@email.com</span>
+                                </div>
+                            </td>
+                            <td>2024-03-13</td>
+                            <td><span class="order-items">2 items</span></td>
+                            <td><span class="order-total">3,400 RUB</span></td>
+                            <td><span class="status-badge status-cancelled">Отменен</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-action btn-view" onclick="viewOrder('ORD-005')">View</button>
+                                    <button class="btn-action btn-cancel">Refund</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="order-id">#ORD-006</span></td>
+                            <td>
+                                <div class="customer-info">
+                                    <span class="customer-name">Olga Novikova</span>
+                                    <span class="customer-email">olga.novikova@email.com</span>
+                                </div>
+                            </td>
+                            <td>2024-03-12</td>
+                            <td><span class="order-items">5 items</span></td>
+                            <td><span class="order-total">7,650 RUB</span></td>
+                            <td><span class="status-badge status-delivered">Delivered</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-action btn-view" onclick="viewOrder('ORD-006')">View</button>
+                                    <button class="btn-action btn-process">Invoice</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="order-id">#ORD-007</span></td>
+                            <td>
+                                <div class="customer-info">
+                                    <span class="customer-name">Pavel Morozov</span>
+                                    <span class="customer-email">p.morozov@email.com</span>
+                                </div>
+                            </td>
+                            <td>2024-03-12</td>
+                            <td><span class="order-items">1 item</span></td>
+                            <td><span class="order-total">2,450 RUB</span></td>
+                            <td><span class="status-badge status-processing">Processing</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-action btn-view" onclick="viewOrder('ORD-007')">View</button>
+                                    <button class="btn-action btn-process">Process</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="order-id">#ORD-008</span></td>
+                            <td>
+                                <div class="customer-info">
+                                    <span class="customer-name">Anna Volkova</span>
+                                    <span class="customer-email">anna.volkova@email.com</span>
+                                </div>
+                            </td>
+                            <td>2024-03-11</td>
+                            <td><span class="order-items">3 items</span></td>
+                            <td><span class="order-total">5,150 RUB</span></td>
+                            <td><span class="status-badge status-shipped">Shipped</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-action btn-view" onclick="viewOrder('ORD-008')">View</button>
+                                    <button class="btn-action btn-process">Track</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="pagination">
+                    <button class="pagination-btn" disabled>Назад</button>
+                    <button class="pagination-btn active">1</button>
+                    <button class="pagination-btn">2</button>
+                    <button class="pagination-btn">3</button>
+                    <button class="pagination-btn">Вперед</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Order Details - #ORD-001</h3>
+                <button class="modal-close" onclick="closeOrderModal()">&times;</button>
+            </div>
+            
+            <div class="order-details">
+                <div class="order-section">
+                    <h4>Order Information</h4>
+                    <div class="detail-row">
+                        <span class="detail-label">Order ID:</span>
+                        <span class="detail-value">#ORD-001</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Order Date:</span>
+                        <span class="detail-value">2024-03-15 14:30</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Status:</span>
+                        <span class="detail-value"><span class="status-badge status-processing">Processing</span></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Payment Method:</span>
+                        <span class="detail-value">Credit Card</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Payment Status:</span>
+                        <span class="detail-value">Paid</span>
+                    </div>
+                </div>
+
+                <div class="order-section">
+                    <h4>Информация о клиенте</h4>
+                    <div class="detail-row">
+                        <span class="detail-label">Name:</span>
+                        <span class="detail-value">Alexander Petrov</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Email:</span>
+                        <span class="detail-value">alex.petrov@email.com</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Phone:</span>
+                        <span class="detail-value">+7 (916) 123-45-67</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Address:</span>
+                        <span class="detail-value">Moscow, st. Tverskaya, 15, apt. 42</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-section">
+                <h4>Order Items</h4>
+                <table class="order-items-table">
+                    <thead>
+                        <tr>
+                            <th>Изображение</th>
+                            <th>Товар</th>
+                            <th>Артикул</th>
+                            <th>Цена</th>
+                            <th>Кол-во</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><img src="https://images.unsplash.com/photo-1534349762230-e0cadf78f5da?w=40&h=40&fit=crop" alt="LED лампа Премиум" class="item-image"></td>
+                            <td>LED лампа Премиум</td>
+                            <td>LED-PREM-12W-E27</td>
+                            <td>1 250 ₽</td>
+                            <td>2</td>
+                            <td>2 500 ₽</td>
+                        </tr>
+                        <tr>
+                            <td><img src="https://images.unsplash.com/photo-1493612276216-ee3925520721?w=40&h=40&fit=crop" alt="LED лампа накаливания" class="item-image"></td>
+                            <td>LED лампа накаливания</td>
+                            <td>LED-FIL-6W-E27</td>
+                            <td>950 RUB</td>
+                            <td>1</td>
+                            <td>950 RUB</td>
+                        </tr>
+                        <tr>
+                            <td><img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=40&h=40&fit=crop" alt="Умная LED лампа" class="item-image"></td>
+                            <td>Умная LED лампа</td>
+                            <td>LED-SMART-9W-E27</td>
+                            <td>2,450 RUB</td>
+                            <td>1</td>
+                            <td>2,450 RUB</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div style="margin-top: 20px; text-align: right;">
+                    <div class="detail-row">
+                        <span class="detail-label">Subtotal:</span>
+                        <span class="detail-value">5,900 RUB</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Shipping:</span>
+                        <span class="detail-value">300 RUB</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Tax:</span>
+                        <span class="detail-value">0 RUB</span>
+                    </div>
+                    <div class="detail-row" style="font-size: 18px; font-weight: bold; color: #28a745;">
+                        <span class="detail-label">Total:</span>
+                        <span class="detail-value">6,200 RUB</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-section">
+                <h4>Update Order Status</h4>
+                <div class="form-group">
+                    <label for="orderStatus">New Status:</label>
+                    <select id="orderStatus">
+                        <option value="pending">Pending</option>
+                        <option value="processing" selected>Processing</option>
+                        <option value="shipped">Shipped</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="orderNotes">Order Notes:</label>
+                    <textarea id="orderNotes" placeholder="Add notes about this order..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeOrderModal()">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="updateOrderStatus()">Update Status</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function viewOrder(orderId) {
+            document.getElementById('modalTitle').textContent = `Order Details - #${orderId}`;
+            document.getElementById('orderModal').style.display = 'block';
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').style.display = 'none';
+        }
+
+        function updateOrderStatus() {
+            const status = document.getElementById('orderStatus').value;
+            const notes = document.getElementById('orderNotes').value;
+            
+            alert(`Order status updated to: ${status}\nNotes: ${notes}`);
+            closeOrderModal();
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('orderModal');
+            if (event.target == modal) {
+                closeOrderModal();
+            }
+        }
+    </script>
+</body>
+</html>

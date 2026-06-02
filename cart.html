@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина - LightFactory</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=40&h=40&fit=crop" alt="LightFactory">
+                    <span>LightFactory</span>
+                </div>
+                <div class="header-info">
+                    <div class="phone">
+                        <span>8 (800) 123-45-67</span>
+                    </div>
+                    <div class="work-time">
+                        <span>9:00 - 18:00</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="nav">
+                <ul class="nav-menu">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="#">О нас</a></li>
+                    <li><a href="#">Delivery</a></li>
+                    <li><a href="#">Контакты</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <div class="search">
+                        <input type="text" placeholder="Поиск...">
+                        <button>Поиск</button>
+                    </div>
+                    <div class="cart">
+                        <a href="cart.html">
+                            <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?w=24&h=24&fit=crop" alt="Корзина">
+                            <span class="cart-count">3</span>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="cart-header">
+                <h1>Корзина</h1>
+                <div class="cart-breadcrumb">
+                    <a href="index.html">Главная</a> / <a href="catalog.html">Каталог</a> / <span>Корзина</span>
+                </div>
+            </div>
+
+            <div class="cart-content">
+                <div class="cart-items">
+                    <div class="cart-item">
+                        <div class="item-image">
+                            <img src="https://images.unsplash.com/photo-1534349762230-e0cadf78f5da?w=100&h=100&fit=crop" alt="LED Lamp Premium">
+                        </div>
+                        <div class="item-details">
+                            <h3><a href="product.html">LED лампа Премиум</a></h3>
+                            <p class="item-specs">12W, E27, 2700K</p>
+                            <p class="item-sku">Артикул: LED-PREM-12W-E27</p>
+                        </div>
+                        <div class="item-price">
+                            <span class="price-current">1 250 ₽</span>
+                            <span class="price-old">1 500 ₽</span>
+                        </div>
+                        <div class="item-quantity">
+                            <div class="quantity-selector">
+                                <button class="quantity-btn minus">-</button>
+                                <input type="number" value="2" min="1" max="50" class="quantity-input">
+                                <button class="quantity-btn plus">+</button>
+                            </div>
+                        </div>
+                        <div class="item-total">
+                            <span class="total-price">2,500 RUB</span>
+                        </div>
+                        <div class="item-actions">
+                            <button class="btn-remove">Удалить</button>
+                            <button class="btn-wishlist">В избранное</button>
+                        </div>
+                    </div>
+
+                    <div class="cart-item">
+                        <div class="item-image">
+                            <img src="https://images.unsplash.com/photo-1493612276216-ee3925520721?w=100&h=100&fit=crop" alt="LED Filament">
+                        </div>
+                        <div class="item-details">
+                            <h3><a href="product.html">LED лампа накаливания</a></h3>
+                            <p class="item-specs">6W, E27, 2200K</p>
+                            <p class="item-sku">Артикул: LED-FIL-6W-E27</p>
+                        </div>
+                        <div class="item-price">
+                            <span class="price-current">950 ₽</span>
+                        </div>
+                        <div class="item-quantity">
+                            <div class="quantity-selector">
+                                <button class="quantity-btn minus">-</button>
+                                <input type="number" value="1" min="1" max="50" class="quantity-input">
+                                <button class="quantity-btn plus">+</button>
+                            </div>
+                        </div>
+                        <div class="item-total">
+                            <span class="total-label">Итого:</span>
+                            <span class="total-value">950 ₽</span>
+                        </div>
+                        <div class="item-actions">
+                            <button class="btn-remove">Удалить</button>
+                            <button class="btn-wishlist">В избранное</button>
+                        </div>
+                    </div>
+
+                    <div class="cart-item">
+                        <div class="item-image">
+                            <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=100&h=100&fit=crop" alt="Smart LED">
+                        </div>
+                        <div class="item-details">
+                            <h3><a href="product.html">Умная LED лампа</a></h3>
+                            <p class="item-specs">9W, E27, RGB</p>
+                            <p class="item-sku">Артикул: LED-SMART-9W-E27</p>
+                        </div>
+                        <div class="item-price">
+                            <span class="price-current">2 450 ₽</span>
+                        </div>
+                        <div class="item-quantity">
+                            <div class="quantity-selector">
+                                <button class="quantity-btn minus">-</button>
+                                <input type="number" value="1" min="1" max="50" class="quantity-input">
+                                <button class="quantity-btn plus">+</button>
+                            </div>
+                        </div>
+                        <div class="item-total">
+                            <span class="total-label">Итого:</span>
+                            <span class="total-value">2,450 ₽</span>
+                        </div>
+                        <div class="item-actions">
+                            <button class="btn-remove">Удалить</button>
+                            <button class="btn-wishlist">В избранное</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cart-sidebar">
+                    <div class="cart-summary">
+                        <h3>Итого заказа</h3>
+                        <div class="summary-row">
+                            <span>Сумма заказа (3 товара)</span>
+                            <span class="summary-value">5 900 ₽</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Скидка:</span>
+                            <span class="summary-value discount">-250 ₽</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Доставка:</span>
+                            <span class="shipping">300 ₽</span>
+                        </div>
+                        <div class="summary-divider"></div>
+                        <div class="summary-row total">
+                            <span>Итого:</span>
+                            <span class="total-amount">5,950 ₽</span>
+                        </div>
+                        
+                        <div class="promo-code">
+                            <h4>Промокод</h4>
+                            <div class="promo-input">
+                                <input type="text" placeholder="Введите промокод">
+                                <button class="btn btn-secondary">Применить</button>
+                            </div>
+                        </div>
+
+                        <div class="cart-actions">
+                            <a href="checkout.html" class="btn btn-primary btn-full">Оформить заказ</a>
+                            <a href="catalog.html" class="btn btn-outline btn-full">Продолжить покупки</a>
+                        </div>
+                    </div>
+
+                    <div class="shipping-info">
+                        <h4>Информация о доставке</h4>
+                        <ul>
+                            <li>Бесплатная доставка при заказе от 2000 ₽</li>
+                            <li>Экспресс доставка доступна</li>
+                            <li>Международная доставка</li>
+                        </ul>
+                    </div>
+
+                    <div class="payment-methods">
+                        <h4>Способы оплаты</h4>
+                        <div class="payment-icons">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/200px-Visa_Inc._logo.svg.png" alt="Visa">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/200px-Mastercard-logo.svg.png" alt="Mastercard">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Mir_2021.svg/200px-Mir_2021.svg.png" alt="Mir">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/PayPal.svg/200px-PayPal.svg.png" alt="PayPal">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recommended-products">
+                <h3>Вам также может понравиться</h3>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=200&h=200&fit=crop" alt="LED Standard">
+                        </div>
+                        <div class="product-info">
+                            <h3>LED лампа Стандарт</h3>
+                            <p class="product-price">450 ₽</p>
+                            <button class="btn btn-secondary">В корзину</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1524484485831-a92ffc0de03f?w=200&h=200&fit=crop" alt="Halogen 35W">
+                        </div>
+                        <div class="product-info">
+                            <h3>Галогенная лампа 35W</h3>
+                            <p class="product-price">650 ₽</p>
+                            <button class="btn btn-secondary">В корзину</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1543198126-a8ad8e47fb22?w=200&h=200&fit=crop" alt="Energy Saver">
+                            <span class="product-badge">Бесплатно</span>
+                        </div>
+                        <div class="product-info">
+                            <h3>Энергосберегающая лампа</h3>
+                            <p class="product-price">650 ₽</p>
+                            <button class="btn btn-secondary">В корзину</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1513506003011-3b03c80175e8?w=200&h=200&fit=crop" alt="LED Tube">
+                        </div>
+                        <div class="product-info">
+                            <h3>LED линейная лампа</h3>
+                            <p class="product-price">750 ₽</p>
+                            <button class="btn btn-secondary">В корзину</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LightFactory</h3>
+                    <p>Quality lamps for your home and office</p>
+                    <div class="social-links">
+                        <a href="#">VK</a>
+                        <a href="#">Telegram</a>
+                        <a href="#">WhatsApp</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Catalog</h4>
+                    <ul>
+                        <li><a href="#">LED Lamps</a></li>
+                        <li><a href="#">Halogen Lamps</a></li>
+                        <li><a href="#">Energy Saving</a></li>
+                        <li><a href="#">Smart Lamps</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Information</h4>
+                    <ul>
+                        <li><a href="#">About Company</a></li>
+                        <li><a href="#">Delivery</a></li>
+                        <li><a href="#">Payment</a></li>
+                        <li><a href="#">Warranty</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacts</h4>
+                    <p>8 (800) 123-45-67</p>
+                    <p>info@lightfactory.ru</p>
+                    <p>Moscow, st. Industrial, 15</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LightFactory. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

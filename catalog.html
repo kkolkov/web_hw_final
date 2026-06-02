@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог - LightFactory</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=40&h=40&fit=crop" alt="LightFactory">
+                    <span>LightFactory</span>
+                </div>
+                <div class="header-info">
+                    <div class="phone">
+                        <span>8 (800) 123-45-67</span>
+                    </div>
+                    <div class="work-time">
+                        <span>9:00 - 18:00</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="nav">
+                <ul class="nav-menu">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html" class="active">Каталог</a></li>
+                    <li><a href="#">О нас</a></li>
+                    <li><a href="#">Доставка</a></li>
+                    <li><a href="#">Контакты</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <div class="search">
+                        <input type="text" placeholder="Поиск...">
+                        <button>Поиск</button>
+                    </div>
+                    <div class="cart">
+                        <a href="cart.html">
+                            <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?w=24&h=24&fit=crop" alt="Корзина">
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="catalog-header">
+                <h1>Каталог товаров</h1>
+                <div class="catalog-breadcrumb">
+                    <a href="index.html">Главная</a> / <span>Каталог</span>
+                </div>
+            </div>
+
+            <div class="catalog-content">
+                <aside class="catalog-filters">
+                    <div class="filter-section">
+                        <h3>Категории</h3>
+                        <ul class="filter-list">
+                            <li><label><input type="checkbox" checked> LED лампы (8)</label></li>
+                            <li><label><input type="checkbox"> Галогенные лампы (5)</label></li>
+                            <li><label><input type="checkbox"> Энергосберегающие (4)</label></li>
+                            <li><label><input type="checkbox"> Умные лампы (3)</label></li>
+                        </ul>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3>Цена</h3>
+                        <div class="price-filter">
+                            <input type="number" placeholder="От" value="0">
+                            <span>-</span>
+                            <input type="number" placeholder="До" value="5000">
+                            <button class="btn btn-secondary btn-full">Применить фильтры</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3>Сортировать:</h3>
+                        <ul class="filter-list">
+                            <li><label><input type="checkbox"> До 25W</label></li>
+                            <li><label><input type="checkbox"> 25-50W</label></li>
+                            <li><label><input type="checkbox"> 50-100W</label></li>
+                            <li><label><input type="checkbox"> Более 100W</label></li>
+                        </ul>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3>Тип цоколя</h3>
+                        <ul class="filter-list">
+                            <li><label><input type="checkbox"> E27</label></li>
+                            <li><label><input type="checkbox"> E14</label></li>
+                            <li><label><input type="checkbox"> GU10</label></li>
+                            <li><label><input type="checkbox"> MR16</label></li>
+                        </ul>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3>Цветовая температура</h3>
+                        <ul class="filter-list">
+                            <li><label><input type="checkbox"> Теплый (2700K)</label></li>
+                            <li><label><input type="checkbox"> Нейтральный (4000K)</label></li>
+                            <li><label><input type="checkbox"> Холодный (6500K)</label></li>
+                        </ul>
+                    </div>
+
+                    <button class="btn btn-outline btn-full">Сбросить</button>
+                </aside>
+
+                <div class="catalog-main">
+                    <div class="catalog-toolbar">
+                        <div class="view-options">
+                            <button class="view-btn active">Сетка</button>
+                            <button class="view-btn">Список</button>
+                        </div>
+                        <div class="sort-options">
+                            <select>
+                                <option>Популярность</option>
+                                <option>Цена: по возрастанию</option>
+                                <option>Цена: по убыванию</option>
+                                <option>Новинки</option>
+                            </select>
+                        </div>
+                        <div class="results-count">
+                            <p>Показано 8 из 42 товаров</p>
+                        </div>
+                    </div>
+
+                    <div class="products-grid">
+                        <div class="product-card">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1534349762230-e0cadf78f5da?w=200&h=200&fit=crop" alt="LED Lamp Premium">
+                                <span class="product-badge">Новинка</span>
+                                <div class="product-actions">
+                                    <button class="action-btn">Быстрый просмотр</button>
+                                    <button class="action-btn">В избранное</button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <h3>LED лампа Премиум</h3>
+                                <p class="product-description">Высококачественная LED лампа, 12W, E27, теплый свет</p>
+                                <div class="product-specs">
+                                    <span>12W</span>
+                                    <span>E27</span>
+                                    <span>2700K</span>
+                                </div>
+                                <p class="product-price">1 250 ₽</p>
+                                <button class="btn btn-secondary">В корзину</button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=200&h=200&fit=crop" alt="Halogen Lamp">
+                                <div class="product-actions">
+                                    <button class="action-btn">Быстрый просмотр</button>
+                                    <button class="action-btn">В избранное</button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <h3>Галогенная лампа 50W</h3>
+                                <p class="product-description">Галогенная лампа, 50W, GU10, нейтральный свет</p>
+                                <div class="product-specs">
+                                    <span>50W</span>
+                                    <span>GU10</span>
+                                    <span>4000K</span>
+                                </div>
+                                <p class="product-sku">Артикул: LED-STD-8W-E27</p>
+                                <p class="product-price">850 ₽</p>
+                                <button class="btn btn-secondary">В корзину</button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1543198126-a8ad8e47fb22?w=200&h=200&fit=crop" alt="Energy Saving">
+                                <span class="product-badge">Акция</span>
+                                <div class="product-actions">
+                                    <button class="action-btn">Быстрый просмотр</button>
+                                    <button class="action-btn">В избранное</button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <h3>Энергосберегающая лампа</h3>
+                                <p class="product-description">Компактная люминесцентная лампа, 15W, E14</p>
+                                <div class="product-specs">
+                                    <span>15W</span>
+                                    <span>E14</span>
+                                    <span>2700K</span>
+                                </div>
+                                <p class="product-price">
+                                    <span class="price-old">1 500 ₽</span>
+                                    <span class="new-price">650 ₽</span>
+                                </p>
+                                <button class="btn btn-secondary">В корзину</button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=200&h=200&fit=crop" alt="Smart LED">
+                                <div class="product-actions">
+                                    <button class="action-btn">Быстрый просмотр</button>
+                                    <button class="action-btn">В избранное</button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <h3>Умная LED лампа</h3>
+                                <p class="product-description">WiFi управляемая LED лампа, RGB, E27</p>
+                                <div class="product-specs">
+                                    <span>9W</span>
+                                    <span>E27</span>
+                                    <span>RGB</span>
+                                </div>
+                                <p class="product-sku">Артикул: CFL-15W-E14</p>
+                                <p class="product-price">2 450 ₽</p>
+                                <button class="btn btn-secondary">В корзину</button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=200&h=200&fit=crop" alt="LED Standard">
+                                <div class="product-actions">
+                                    <button class="action-btn">Быстрый просмотр</button>
+                                    <button class="action-btn">В избранное</button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <h3>LED лампа Стандарт</h3>
+                                <p class="product-description">Стандартная LED лампа, 8W, E27, холодный свет</p>
+                                <div class="product-specs">
+                                    <span>8W</span>
+                                    <span>E27</span>
+                                    <span>6500K</span>
+                                </div>
+                                <p class="product-sku">Артикул: LED-PREM-12W-E27</p>
+                                <p class="product-price">450 ₽</p>
+                                <button class="btn btn-secondary">В корзину</button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1524484485831-a92ffc0de03f?w=200&h=200&fit=crop" alt="Halogen 35W">
+                                <div class="product-actions">
+                                    <button class="action-btn">Быстрый просмотр</button>
+                                    <button class="action-btn">В избранное</button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <h3>Галогенная лампа 35W</h3>
+                                <p class="product-description">Галогенная лампа, 35W, MR16, теплый свет</p>
+                                <div class="product-specs">
+                                    <span>35W</span>
+                                    <span>MR16</span>
+                                    <span>2700K</span>
+                                </div>
+                                <p class="product-price">650 ₽</p>
+                                <button class="btn btn-secondary">В корзину</button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1493612276216-ee3925520721?w=200&h=200&fit=crop" alt="LED Filament">
+                                <span class="product-badge">Популярно</span>
+                                <div class="product-actions">
+                                    <button class="action-btn">Быстрый просмотр</button>
+                                    <button class="action-btn">В избранное</button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <h3>LED лампа накаливания</h3>
+                                <p class="product-description">Винтажная LED лампа накаливания, 6W, E27</p>
+                                <div class="product-specs">
+                                    <span>6W</span>
+                                    <span>E27</span>
+                                    <span>2200K</span>
+                                </div>
+                                <p class="product-price">950 ₽</p>
+                                <button class="btn btn-secondary">В корзину</button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1513506003011-3b03c80175e8?w=200&h=200&fit=crop" alt="LED Tube">
+                                <div class="product-actions">
+                                    <button class="action-btn">Быстрый просмотр</button>
+                                    <button class="action-btn">В избранное</button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <h3>LED линейная лампа</h3>
+                                <p class="product-description">LED линейная лампа, 20W, T8, холодный свет</p>
+                                <div class="product-specs">
+                                    <span>20W</span>
+                                    <span>T8</span>
+                                    <span>6500K</span>
+                                </div>
+                                <p class="product-price">750 ₽</p>
+                                <button class="btn btn-secondary">В корзину</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pagination">
+                        <button class="pagination-btn prev">Назад</button>
+                        <button class="pagination-btn active">1</button>
+                        <button class="pagination-btn">2</button>
+                        <button class="pagination-btn">3</button>
+                        <button class="pagination-btn">...</button>
+                        <button class="pagination-btn">10</button>
+                        <button class="pagination-btn next">Вперед</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LightFactory</h3>
+                    <p>Качественные лампы для вашего дома и офиса</p>
+                    <div class="social-links">
+                        <a href="#">VK</a>
+                        <a href="#">Telegram</a>
+                        <a href="#">WhatsApp</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Каталог</h4>
+                    <ul>
+                        <li><a href="#">LED лампы</a></li>
+                        <li><a href="#">Галогенные лампы</a></li>
+                        <li><a href="#">Энергосберегающие</a></li>
+                        <li><a href="#">Умные лампы</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Информация</h4>
+                    <ul>
+                        <li><a href="#">О компании</a></li>
+                        <li><a href="#">Доставка</a></li>
+                        <li><a href="#">Оплата</a></li>
+                        <li><a href="#">Гарантия</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <p>8 (800) 123-45-67</p>
+                    <p>info@lightfactory.ru</p>
+                    <p>Москва, ул. Промышленная, 15</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LightFactory. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

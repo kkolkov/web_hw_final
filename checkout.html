@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформление заказа - LightFactory</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=40&h=40&fit=crop" alt="LightFactory">
+                    <span>LightFactory</span>
+                </div>
+                <div class="header-info">
+                    <div class="phone">
+                        <span>8 (800) 123-45-67</span>
+                    </div>
+                    <div class="work-time">
+                        <span>9:00 - 18:00</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="nav">
+                <ul class="nav-menu">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="#">О нас</a></li>
+                    <li><a href="#">Доставка</a></li>
+                    <li><a href="#">Контакты</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <div class="search">
+                        <input type="tel" placeholder="Телефон*">
+                        <button>Поиск</button>
+                    </div>
+                    <div class="cart">
+                        <a href="cart.html">
+                            <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?w=24&h=24&fit=crop" alt="Корзина">
+                            <span class="cart-count">3</span>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="checkout-header">
+                <h1>Оформление заказа</h1>
+                <div class="checkout-progress">
+                    <div class="progress-step active">
+                        <span class="step-number">1</span>
+                        <span class="step-title">Корзина</span>
+                    </div>
+                    <div class="progress-step active">
+                        <span class="step-number">2</span>
+                        <span class="step-title">Оформление заказа</span>
+                    </div>
+                    <div class="progress-step">
+                        <span class="step-number">3</span>
+                        <span class="step-title">Оплата</span>
+                    </div>
+                    <div class="progress-step">
+                        <span class="step-number">4</span>
+                        <span class="step-title">Подтверждение</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="checkout-content">
+                <div class="checkout-form">
+                    <form id="checkoutForm">
+                        <div class="checkout-section">
+                            <h3>Контактная информация</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email">Email *</label>
+                                    <input type="email" id="email" name="email" required placeholder="your@email.com">
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Телефон *</label>
+                                    <input type="tel" id="phone" name="phone" required placeholder="+7 (999) 123-45-67">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="checkout-section">
+                            <h3>Адрес доставки</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">Имя *</label>
+                                    <input type="text" id="firstName" name="firstName" required placeholder="Иван">
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Фамилия *</label>
+                                    <input type="text" id="lastName" name="lastName" required placeholder="Иванов">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group full-width">
+                                    <label for="address">Адрес *</label>
+                                    <input type="text" id="address" name="address" required placeholder="Улица, дом, квартира">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="city">Город *</label>
+                                    <input type="text" id="city" name="city" required placeholder="Москва">
+                                </div>
+                                <div class="form-group">
+                                    <label for="postalCode">Почтовый индекс *</label>
+                                    <input type="text" id="postalCode" name="postalCode" required placeholder="123456">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="region">Регион *</label>
+                                    <select id="region" name="region" required>
+                                        <option value="">Выберите регион</option>
+                                        <option value="moscow">Москва</option>
+                                        <option value="spb">Санкт-Петербург</option>
+                                        <option value="other">Другой</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="country">Страна *</label>
+                                    <select id="country" name="country" required>
+                                        <option value="RU">Россия</option>
+                                        <option value="BY">Беларусь</option>
+                                        <option value="KZ">Казахстан</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" name="saveAddress"> Сохранить адрес для будущих заказов
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="checkout-section">
+                            <h3>Способ доставки</h3>
+                            <div class="shipping-options">
+                                <label class="shipping-option">
+                                    <input type="radio" name="shipping" value="courier" checked>
+                                    <div class="option-content">
+                                        <div class="option-header">
+                                            <span class="option-title">Курьерская доставка</span>
+                                            <span class="option-price">300 ₽</span>
+                                        </div>
+                                        <span class="option-description">Доставка в течение 1-2 дней в Москве и Санкт-Петербурге</span>
+                                    </div>
+                                </label>
+                                <label class="shipping-option">
+                                    <input type="radio" name="shipping" value="post">
+                                    <div class="option-content">
+                                        <div class="option-header">
+                                            <span class="option-title">Почта России</span>
+                                            <span class="option-price">150 ₽</span>
+                                        </div>
+                                        <span class="option-description">Доставка в течение 1-3 дней, 300 ₽</span>
+                                    </div>
+                                </label>
+                                <label class="shipping-option">
+                                    <input type="radio" name="shipping" value="pickup">
+                                    <div class="option-content">
+                                        <div class="option-header">
+                                            <span class="option-title">Пункт выдачи</span>
+                                            <span class="option-price">Бесплатно</span>
+                                        </div>
+                                        <span class="option-description">Москва, ул. Промышленная, 15</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="checkout-section">
+                            <h3>Способ оплаты</h3>
+                            <div class="payment-options">
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="card" checked>
+                                    <div class="option-content">
+                                        <div class="option-header">
+                                            <span class="option-title">Банковская карта</span>
+                                            <div class="payment-icons">
+                                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/200px-Visa_Inc._logo.svg.png" alt="Visa">
+                                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/200px-Mastercard-logo.svg.png" alt="Mastercard">
+                                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Mir_2021.svg/200px-Mir_2021.svg.png" alt="Mir">
+                                            </div>
+                                        </div>
+                                        <span class="option-description">Оплата банковской картой онлайн</span>
+                                    </div>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="cash">
+                                    <div class="option-content">
+                                        <div class="option-header">
+                                            <span class="option-title">Наличными при получении</span>
+                                            <span class="option-price">+50 ₽</span>
+                                        </div>
+                                        <span class="option-description">Оплата при получении заказа</span>
+                                    </div>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="transfer">
+                                    <div class="option-content">
+                                        <div class="option-header">
+                                            <span class="option-title">Банковский перевод</span>
+                                            <span class="option-price">Бесплатно</span>
+                                        </div>
+                                        <span class="option-description">Бесплатно, забор из нашего магазина</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="checkout-section">
+                            <h3>Ваш заказ</h3>
+                            <div class="form-group">
+                                <textarea id="orderNotes" name="orderNotes" rows="4" placeholder="Дополнительные комментарии (необязательно)"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="checkout-actions">
+                            <button type="button" class="btn btn-outline" onclick="window.location.href='cart.html'">Назад в корзину</button>
+                            <button type="submit" class="btn btn-primary btn-full btn-large">Оформить заказ</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="checkout-sidebar">
+                    <div class="order-summary">
+                        <h3>Сумма заказа</h3>
+                        <div class="order-items">
+                            <div class="order-item">
+                                <div class="item-info">
+                                    <span class="item-name">LED лампа Премиум x2</span>
+                                    <span class="item-quantity">x2</span>
+                                </div>
+                                <span class="item-price">2 500 ₽</span>
+                            </div>
+                            <div class="order-item">
+                                <div class="item-info">
+                                    <span class="item-name">LED лампа накаливания x1</span>
+                                    <span class="item-quantity">x1</span>
+                                </div>
+                                <span class="item-price">950 ₽</span>
+                            </div>
+                            <div class="order-item">
+                                <div class="item-info">
+                                    <span class="item-name">Умная LED лампа x1</span>
+                                    <span class="item-quantity">x1</span>
+                                </div>
+                                <span class="item-price">2 450 ₽</span>
+                            </div>
+                        </div>
+                        <div class="summary-divider"></div>
+                        <div class="summary-row">
+                            <span>Сумма:</span>
+                            <span>5 900 ₽</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Скидка:</span>
+                            <span class="discount">-250 ₽</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Доставка:</span>
+                            <span>300 ₽</span>
+                        </div>
+                        <div class="summary-divider"></div>
+                        <div class="summary-row total">
+                            <span>Итого:</span>
+                            <span class="total-amount">5 950 ₽</span>
+                        </div>
+                    </div>
+
+                    <div class="promo-code-section">
+                        <h4>Промокод</h4>
+                        <div class="promo-input">
+                            <input type="text" placeholder="Введите промокод">
+                            <button class="btn btn-secondary">Применить</button>
+                        </div>
+                    </div>
+
+                    <div class="security-info">
+                        <h4>Безопасное оформление</h4>
+                        <div class="security-features">
+                            <div class="security-item">
+                                <img src="https://images.unsplash.com/photo-1562663474-6cbb3eaa4d14?w=20&h=20&fit=crop" alt="SSL">
+                                <span>SSL шифрование</span>
+                            </div>
+                            <div class="security-item">
+                                <img src="https://images.unsplash.com/photo-1524484485831-a92ffc0de03f?w=20&h=20&fit=crop" alt="PCI">
+                                <span>PCI сертификация</span>
+                            </div>
+                            <div class="security-item">
+                                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=20&h=20&fit=crop" alt="Support">
+                                <span>Поддержка 24/7</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="help-section">
+                        <h4>Нужна помощь?</h4>
+                        <p>Есть вопросы по заказу? Свяжитесь с нашей службой поддержки:</p>
+                        <div class="contact-info">
+                            <p><strong>Телефон:</strong> 8 (800) 123-45-67</p>
+                            <p><strong>Email:</strong> info@lightfactory.ru</p>
+                            <p><strong>Hours:</strong> 9:00 - 18:00 (Mon-Fri)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LightFactory</h3>
+                    <p>Качественные лампы для вашего дома и офиса</p>
+                    <div class="social-links">
+                        <a href="#">VK</a>
+                        <a href="#">Telegram</a>
+                        <a href="#">WhatsApp</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Каталог</h4>
+                    <ul>
+                        <li><a href="#">LED лампы</a></li>
+                        <li><a href="#">Галогенные лампы</a></li>
+                        <li><a href="#">Энергосберегающие лампы</a></li>
+                        <li><a href="#">Умные лампы</a></li>
+                        <li><a href="#">LED Lamps</a></li>
+                        <li><a href="#">Halogen Lamps</a></li>
+                        <li><a href="#">Energy Saving</a></li>
+                        <li><a href="#">Smart Lamps</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Информация</h4>
+                    <ul>
+                        <li><a href="#">About Company</a></li>
+                        <li><a href="#">Доставка</a></li>
+                        <li><a href="#">Payment</a></li>
+                        <li><a href="#">Warranty</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <p>8 (800) 123-45-67</p>
+                    <p>info@lightfactory.ru</p>
+                    <p>Москва, ул. Промышленная, 15</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LightFactory. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

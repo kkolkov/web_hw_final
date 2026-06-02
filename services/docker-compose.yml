@@ -1,0 +1,69 @@
+version: '3.8'
+
+services:
+  # Products Service
+  products-service:
+    build: ./products
+    container_name: products-service
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=development
+      - PORT=3001
+      - DB_PATH=/app/data/database.sqlite
+    volumes:
+      - products_data:/app/data
+    networks:
+      - lightfactory-net
+    restart: unless-stopped
+
+  # Orders Service
+  orders-service:
+    build: ./orders
+    container_name: orders-service
+    ports:
+      - "3002:3002"
+    environment:
+      - NODE_ENV=development
+      - PORT=3002
+      - PRODUCTS_SERVICE_URL=http://products-service:3001
+      - DB_PATH=/app/data/database.sqlite
+    volumes:
+      - orders_data:/app/data
+    networks:
+      - lightfactory-net
+    depends_on:
+      - products-service
+    restart: unless-stopped
+
+  # Admin Service
+  admin-service:
+    build: ./admin
+    container_name: admin-service
+    ports:
+      - "3003:3003"
+    environment:
+      - NODE_ENV=development
+      - PORT=3003
+      - JWT_SECRET=lightfactory-admin-secret-key-change-in-production
+      - JWT_REFRESH_SECRET=lightfactory-admin-refresh-secret
+      - DB_PATH=/app/data/database.sqlite
+    volumes:
+      - admin_data:/app/data
+    networks:
+      - lightfactory-net
+    restart: unless-stopped
+
+# Общая сеть
+networks:
+  lightfactory-net:
+    driver: bridge
+
+# Тома для данных (SQLite БД)
+volumes:
+  products_data:
+    driver: local
+  orders_data:
+    driver: local
+  admin_data:
+    driver: local
